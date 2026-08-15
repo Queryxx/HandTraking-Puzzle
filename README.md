@@ -240,17 +240,3 @@ size.
 
 ---
 
-## Notes
-
-Built from a Python desktop version (`main.py`) using OpenCV and MediaPipe. Two
-things work differently in the browser:
-
-- OpenCV's CLAHE has no browser equivalent, so the contrast-evening step uses a
-  luminance percentile stretch. Same intent, slightly gentler.
-- Blur is a two-pass box blur rather than a true gaussian — visually close at
-  these radii and much faster in plain JavaScript.
-
-If you would rather load MediaPipe from a CDN and ship a small `dist/`, point
-`FilesetResolver.forVisionTasks()` in `src/hooks/useVision.ts` at
-`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm` and delete
-`public/wasm/`. The app then needs a network connection on first load.
