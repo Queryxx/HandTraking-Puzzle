@@ -1,0 +1,359 @@
+:root {
+  /* Flat theme — white surfaces, dark green ink. No gradients, no shadows. */
+  --paper: #ffffff;
+  --surface: #f4f8f6;
+  --surface-2: #e8f1ec;
+  --line: #dbe7e1;
+  --line-strong: #c3d6cc;
+  --ink: #0d1f18;
+  --muted: #5f7369;
+  --green: #16a34a;
+  --deep: #0f5132;
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+/* ---------------------------------------------------------------- header */
+
+header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 7px;
+  color: var(--deep);
+}
+
+header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ----------------------------------------------------------------- stage */
+
+.stage {
+  position: relative;
+}
+
+.feed {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.overlay p {
+  margin: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--deep);
+}
+
+.overlay small {
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+.overlay.error p {
+  color: #a4361f;
+}
+
+/* Puzzle mode owns the touch gestures; every other mode leaves the page
+   scrollable, which matters when the feed fills a phone screen. */
+.feed.playing {
+  touch-action: none;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--deep);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.controls button {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--deep);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 7px 15px;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.controls button:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.controls button:active {
+  background: var(--surface-2);
+}
+
+/* ----------------------------------------------------------------- guide */
+
+.guide {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.guide > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.guide h2,
+.shots h2 {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--green);
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.guide ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.guide li::marker {
+  color: var(--line-strong);
+}
+
+.guide b {
+  color: var(--deep);
+  font-weight: 600;
+}
+
+ul.keys {
+  list-style: none;
+  padding: 0;
+}
+
+ul.keys li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+ul.keys li:last-child {
+  border-bottom: 0;
+}
+
+kbd {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 3px 9px;
+  min-width: 62px;
+  text-align: center;
+  color: var(--deep);
+  flex: 0 0 auto;
+}
+
+/* ----------------------------------------------------------------- shots */
+
+.shots {
+  margin-top: 32px;
+}
+
+.strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.strip a {
+  flex: 0 0 auto;
+  width: 136px;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.strip img {
+  width: 136px;
+  height: 136px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  display: block;
+  background: var(--surface);
+}
+
+.strip a:hover img {
+  border-color: var(--green);
+}
+
+.strip a:hover span {
+  color: var(--deep);
+}
+
+.strip span {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- phones */
+
+@media (max-width: 720px) {
+  .app {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 40px;
+    max-width: none;
+  }
+
+  /* Camera first, but padded and at its own aspect ratio — a normal camera
+     view, not a cropped full-bleed one. */
+  .stage {
+    order: -1;
+    padding: 14px 14px 0;
+  }
+
+  .feed {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .controls {
+    justify-content: center;
+    gap: 6px;
+    padding: 0 14px;
+    margin-top: 10px;
+  }
+
+  /* Puzzle takes over the whole screen in portrait; the camera never does. */
+  .stage.fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    padding: 0;
+    background: var(--paper);
+  }
+
+  .stage.fullscreen .feed {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .stage.fullscreen .controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    margin: 0;
+  }
+
+  .stage.fullscreen .controls button,
+  .stage.fullscreen .chip {
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  .controls button,
+  .chip {
+    font-size: 11px;
+    padding: 8px 13px;
+  }
+
+  header {
+    padding: 22px 18px 16px;
+    margin: 0;
+    border-bottom: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  header h1 {
+    letter-spacing: 4px;
+    font-size: 22px;
+  }
+
+  .guide {
+    grid-template-columns: 1fr;
+    margin: 0;
+    padding: 0 14px;
+    gap: 14px;
+  }
+
+  .shots {
+    margin-top: 22px;
+    padding: 0 14px;
+  }
+}

@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background: #ffffff;
+}
+
+img,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
